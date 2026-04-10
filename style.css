@@ -1,0 +1,138 @@
+:root {
+
+    --blue-500: hsla(215, 51%, 70%, 0.8);
+    --cyan-400: hsl(178, 100%, 50%);
+
+    --blue-950: hsl(217, 54%, 11%);
+    --blue-900: hsl(216, 50%, 16%);
+    --blue-800: hsl(215, 32%, 27%);
+    --white: hsl(0, 0%, 100%);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    
+    background-color: var(--blue-950);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    font-family: "Outfit", sans-serif;
+    font-size: 14px;
+    color: var(--white);
+}
+
+.card {
+    max-width: 300px;
+    background-color: var(--blue-900);
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card-image {
+    width: 100%;
+    position: relative;
+}
+
+.card-image>img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 255, 255, 0.5);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+h1 {
+    font-weight: 600;
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+p {
+    color: var(--blue-500);
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price, .time-left {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+}
+
+.price {
+    color: var(--cyan-400);
+}
+
+.time-left {
+    color: var(--blue-500);
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background-color: var(--blue-800);
+}
+
+.creator {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--blue-500);
+}
+
+.creator span {
+    color: var(--white);
+    transition: color 0.3s ease;
+}
+
+.creator .avatar {
+    width: 30px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .card-image:hover .overlay {
+        opacity: 1;
+        cursor: pointer;
+    }
+
+    h1:hover, .creator span:hover {
+        color: var(--cyan-400);
+        cursor: pointer;
+    }
+}
+
+@media (min-width: 600px) {
+    h1 {
+        font-weight: 400;
+    }
+}
